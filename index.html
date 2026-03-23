@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aptech Osogbo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #000000;
+      height: 80px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links > li {
+      position: relative;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 10px 20px;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ff8c00;
+      background-color: rgba(255, 140, 0, 0.12);
+      border-radius: 6px;
+    }
+
+    .dropdown-toggle::after {
+      content: " ▼";
+      font-size: 10px;
+      margin-left: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links > li:hover .dropdown-toggle::after {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #111111;
+      min-width: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.28s ease;
+      padding: 8px 0;
+      z-index: 999;
+    }
+
+    .nav-links > li:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-content a {
+      padding: 14px 20px;
+      font-size: 15px;
+      border-radius: 0;
+      transition: all 0.25s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #ff8c00;
+      color: white;
+      padding-left: 28px;
+    }
+
+    .enroll-btn {
+      background-color: #F2A500;
+      color: rgb(44, 44, 44);
+      padding: 12px 30px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(255, 140, 0, 0.25);
+    }
+
+    .enroll-btn:hover {
+      background-color: #e07a00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 140, 0, 0.4);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 32px;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .navbar { padding: 0 6%; }
+      .nav-links { gap: 24px; }
+      .enroll-btn { padding: 11px 28px; }
+    }
+
+    @media (max-width: 992px) {
+      .navbar { height: 72px; padding: 0 5%; }
+      .logo img { height: 42px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 15px; }
+      .enroll-btn { padding: 10px 24px; font-size: 15px; }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #000000;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 30px 20px 20px;
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s ease;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .dropdown-toggle::after,
+      .nav-links > li:hover .dropdown-toggle::after {
+        transform: none;
+      }
+
+      .dropdown-content {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background: transparent;
+        padding: 0 0 0 20px;
+      }
+
+      .nav-links > li:hover .dropdown-content { transform: none; }
+
+      .nav-links a {
+        font-size: 18px;
+        padding: 16px 24px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .dropdown-content a {
+        padding: 14px 40px;
+        text-align: center;
+      }
+
+      .enroll-btn {
+        margin: 20px auto 0;
+        padding: 14px 48px;
+        font-size: 17px;
+      }
+
+      .logo {
+        margin: 0 auto;
+        position: absolute;
+        left: 20%;
+        transform: translateX(-50%);
+      }
+
+      .menu-toggle { margin-left: auto; }
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #35290E;
+      color: #F2A500;
+      font-weight: 700;
+      padding: 0.65rem 1.5rem;
+      border-radius: 999px;
+      font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+      margin-bottom: 2rem;
+      box-shadow:
+        0 4px 15px rgba(230, 126, 34, 0.5),
+        inset 0 1px 3px rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(243, 156, 18, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+      line-height: 1.15;
+    }
+
+    h1 span { color: #f97316; }
+
+    .description {
+      font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+      max-width: 720px;
+      margin: 0 auto 3rem;
+      color: #d4d4d4;
+      font-weight: 400;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #F2A500;
+      color: rgb(44, 44, 44);
+      font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+      font-weight: 700;
+      padding: 0.95rem 2.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.45);
+      background: linear-gradient(90deg, #fb923c, #f97316);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(249, 115, 22, 0.05) 0%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .hero-img {
+      display: block;
+      width: 60%;
+      margin: 5% auto 0;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 2rem 1.2rem 2.5rem;
+      }
+      .badge {
+        padding: 0.45rem 1rem;
+        margin-bottom: 1.2rem;
+        font-size: 0.85rem;
+      }
+      h1 { margin-bottom: 0.8rem; }
+      .description { margin-bottom: 1.8rem; }
+      .cta-btn { padding: 0.85rem 2rem; }
+      .hero-img { width: 92%; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(2rem, 9vw, 3.4rem); }
+      .description { font-size: 1.05rem; }
+      .hero { padding: 1.5rem 1rem 2rem; }
+    }
+
+    /* ===== CAREER PROGRAMMES SECTION ===== */
+    .programmes-section {
+      padding: 70px 5% 80px;
+      background: #0a0a0a;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      
+    }
+
+    .section-header h2 {
+      font-family:  sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .programme-card {
+      background: #1a1a1a;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      
+    }
+
+    .programme-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .programme-card:hover .card-image img {
+      transform: scale(1.06);
+    }
+
+    .card-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .card-accp .card-image::after { background: #c0392b; mix-blend-mode: multiply; }
+    .card-acns .card-image::after { background: #b8860b; mix-blend-mode: multiply; }
+    .card-amsp .card-image::after { background: #1a6b5a; mix-blend-mode: multiply; }
+
+    .card-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #2a2a2a;
+      border: 2px solid #3a3a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .programme-card:hover .card-icon {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .programmes-section { padding: 50px 4% 60px; }
+      .section-header { margin-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="images/aptech-logo.png" alt="Aptech Logo">
+    </div>
+
+    <ul class="nav-links" id="navMenu">
+      <li>
+        <a href="#" class="dropdown-toggle">Programs</a>
+        <div class="dropdown-content">
+          <a href="#">Career Program</a>
+          <a href="#">Teen Program</a>
+        </div>
+      </li>
+      <li><a href="#">Short Courses</a></li>
+      <li><a href="#">Corporate</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Team</a></li>
+      <li><a href="#" class="enroll-btn" style="width: 100%;">Enroll Now</a></li>
+    </ul>
+
+    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('active')">
+      ☰
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">Best IT Institute in Nigeria</div>
+      <h1>Where Dreams Transform into Tech Realities</h1>
+      <p class="description">
+        Choose from a variety of learning formats,<br class="mobile-br">
+        including in-person classes and online courses.
+      </p>
+      <a href="#consultation" class="cta-btn">Get Free Consultation</a>
+    </div>
+  </section>
+
+  <img src="images/hero-new - Copy.png" alt="Hero image" class="hero-img">
+
+  <!-- ===== CAREER PROGRAMMES ===== -->
+  <section class="programmes-section" id="programs">
+    <div class="section-header">
+      <h2>Career Programmes</h2>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Card 1: ACCP -->
+      <div class="programme-card card-accp">
+        <div class="card-image">
+          <img src="images/accp-image-v2.jpg" alt="Aptech Certified Computer Professional">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Aptech Certified Computer Professional (ACCP)</h3>
+          <div class="card-icon">🔴</div>
+        </div>
+      </div>
+
+      <!-- Card 2: ACNS -->
+      <div class="programme-card card-acns">
+        <div class="card-image">
+          <img src="images/acns-image-2.jpg" alt="Aptech Certified Network Specialist">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Aptech Certified Network Specialist (ACNS)</h3>
+          <div class="card-icon">🌟</div>
+        </div>
+      </div>
+
+      <!-- Card 3: AMSP -->
+      <div class="programme-card card-amsp">
+        <div class="card-image">
+          <img src="images/ams-image.jpg" alt="Arena Multimedia Specialist Program">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Arena Multimedia Specialist Program (AMSP)</h3>
+          <div class="card-icon">💚</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
